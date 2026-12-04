@@ -1,0 +1,61 @@
+{
+  "appName": "مرام",
+  "appNameEn": "MARAM",
+  "welcomeTitle": "مجتمعك.. ومرامك",
+  "welcomeSubtitle": "تواصل، شارك، وابنِ دائرتك بأسلوب عصري يشبهك.",
+  "startText": "ابدأ الآن",
+  "font": "",
+  "homeStyle": "grid",
+  "primary": "#6a3df0",
+  "secondary": "#ff4f8b",
+  "background": "#faf7f2",
+  "text": "#17142b",
+  "bodySize": 14.0,
+  "titleSize": 22.0,
+  "sections": [
+    {
+      "id": "home",
+      "title": "الرئيسية",
+      "icon": "home",
+      "visible": true
+    },
+    {
+      "id": "explore",
+      "title": "استكشف",
+      "icon": "explore",
+      "visible": true
+    },
+    {
+      "id": "messages",
+      "title": "الرسائل",
+      "icon": "chat",
+      "visible": true
+    },
+    {
+      "id": "profile",
+      "title": "حسابي",
+      "icon": "person",
+      "visible": true
+    }
+  ],
+  "ui": {
+    "showFab": true,
+    "showStories": true,
+    "showComposer": true,
+    "composerImageBtn": true,
+    "composerWriteBtn": false,
+    "composerAvatarSeparate": false,
+    "postAvatar": true,
+    "postAvatarSeparate": false,
+    "postHandle": true,
+    "postTime": true,
+    "postMore": true,
+    "postLike": true,
+    "postComment": true,
+    "postShare": true,
+    "postSave": true,
+    "postBorder": true,
+    "postShadow": false,
+    "postRadius": 24.0
+  }
+}
