@@ -1,0 +1,41 @@
+name: Extract MARAM Project
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'main.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          mkdir -p /tmp/maram
+          unzip -q main.zip -d /tmp/maram
+
+          shopt -s dotglob nullglob
+          items=(/tmp/maram/*)
+
+          if [ ${#items[@]} -eq 1 ] && [ -d "${items[0]}" ]; then
+            cp -a "${items[0]}"/. .
+          else
+            cp -a /tmp/maram/. .
+          fi
+
+          rm -f main.zip
+
+      - name: Save files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Extract MARAM project"
+          git push
