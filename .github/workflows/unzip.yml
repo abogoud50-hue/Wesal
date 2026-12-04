@@ -32,6 +32,10 @@ jobs:
 
           rm -f main.zip
 
+      - name: Remove other workflows
+        run: |
+          find .github/workflows -type f ! -name 'unzip.yml' -delete
+
       - name: Save files
         run: |
           git config user.name "github-actions[bot]"
